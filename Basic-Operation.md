@@ -12,7 +12,7 @@
 
 Happy Hare controls the MMU mainly through Klipper command extensions but a few are implemented as macros. You can manage these commands buy typing then directly into a console like Mainsail or Fluidd or you can create macro buttons for easier operation. For the easiest control take a look at the [KlipperScreen Happy Hare Edition](#---klipperscreen-happy-hare) - it really does make operation a pleasure.
 
-> [!NOTE]  
+> [!NOTE]
 > Native Mainsail and Fluidd dashlets have also been incorporated by their respective projects.<br>
 > See [Mainsail/Fluidd Integration](Mainsail-Fluidd-Integration) :new:
 
@@ -58,7 +58,33 @@ Similarly the `MMU_CHECK_GATE` command will check the current gate (no options) 
 > [!NOTE]
 > The `MMU_CHECK_GATE` command has a special option that is designed to be called from your `PRINT_START` macro. When called as in this example: `MMU_CHECK_GATE TOOLS=0,3,5`. Happy Hare will validate that tools 0, 3 & 5 are ready to go else generate an error prior to starting the print. This is a really useful pre-print check! See [Slicer Setup](Slicer-Setup) for more details.
 
-<br>
+### CONSISTENCY CHECKS
+
+Happy Hare includes consistency checks that run automatically at the start of a print. The `MMU_CHECK_MMU_SLICER_CONSISTENCY` command (typically triggered by `MMU_START_SETUP`) verifies that the filament loaded in your MMU matches what the slicer expects.
+
+It performs the following checks:
+*   **Filament Match:** Validates that the mapped filaments match the slicer's requirements for **Name**, **Material**, and **Color**.
+*   **Weight Check:** Calculates if there is sufficient filament on the spool to complete the print (Spoolman dependant see [Spoolman Support](Spoolman-Support)).
+    *   **Endless Spool Grouping:** Aggregates remaining weight across all gates in an "endless spool" group to ensure total availability.
+* **OPTIONAL - Endless Group Consistency checks:** If enabled, verifies that all spools within an endless spool group share the same **Name**, **Material**, and **Color** attributes.
+
+You can configure the system to simply warn you or pause the print if a mismatch is found see tweakable parameters below:
+
+```yml
+# mmu_parameters.cfg
+# MMU-Slicer Consistency Check Settings
+# Severity levels control how mismatches are reported:
+#   0 = info (logged but print continues)
+#   1 = warning (logged with warning but print continues)
+#   2 = error (logged as error and print is paused for user intervention)
+
+consistency_checks_enable: True				# True to enable consistency checking, False to disable
+consistency_check_endless_groups: True			# True to verify material/name consistency within endless spool groups, False to disable
+consistency_name_severity: 1				# Severity level for filament name mismatches (0=info, 1=warning, 2=error)
+consistency_material_severity: 1			# Severity level for material type mismatches (0=info, 1=warning, 2=error)
+consistency_weight_severity: 2				# Severity level for insufficient filament weight (0=info, 1=warning, 2=error)
+
+```
 
 ## ![#f03c15](resources/f03c15.png) ![#c5f015](resources/c5f015.png) ![#1589F0](resources/1589F0.png) Filament Loading and Unloading sequences
 
@@ -169,7 +195,7 @@ The filament is now extracted quickly through the bowden by the calibrated lengt
 
 The final move prior to optionally instructing the MMU to release grip on the filament is to park the filament in the correct position in the gate, so, in the case of a type-A design with linear selector the filament does not impeed gate selection. The filament is now unloaded.
 
-> [!NOTE]  
+> [!NOTE]
 >
 > - When the state of the MMU is unknown, Happy Hare will perform other movements and look at its sensors to try to ascertain filament location. This may modify the above sequence and result in the omission of the fast bowden move for unloads.<br>
 > - Happy Hare allows for easy experimentation of loading/unloading sequence or even during a print using the `MMU_TEST_CONFIG` command to dynamically adjust parameters or simply by enabling/disabling sensors. E.g you can use this feature to tune `toolhead_extruder_to_nozzle` or perhaps observing the different in load quality by turning on/off the toolhead sensor.
