@@ -36,7 +36,7 @@ sequenceDiagram
     U->>CMD: MMU_PRELOAD GATE=x
     CMD->>CMD: guards + select_gate
     CMD->>PG: _preload_gate()
-    PG->>PG: gate_es = gate_preload_endstop;<br/>nfc_viable? (reader on, non-encoder, MCU switch)
+    PG->>PG: gate_es = gate_preload_endstop, nfc_viable? (reader on, non-encoder, MCU switch)
     alt nfc_viable
         PG->>RAIL: get_extra_endstop(gate) + (nfc)
         PG->>RAIL: add_compound_endstop([gate_switch, nfc])
@@ -66,9 +66,9 @@ sequenceDiagram
         PG->>PG: _check_pending_filament(gate)
         PG->>RAIL: remove_compound_endstop()
     else no reader / encoder / not a switch
-        PG->>PG: full-load fallback (_load_gate + _unload_gate ×attempts)
+        PG->>PG: full-load fallback (_load_gate + _unload_gate x attempts)
     end
-    PG-->>CMD: POST_PRELOAD macro; restore gate
+    PG-->>CMD: POST_PRELOAD macro, restore gate
 ```
 
 ---
@@ -96,11 +96,11 @@ sequenceDiagram
     NM->>RD: live read (deep if enabled)
     RD-->>NM: UID (new tag)
     NM->>C: _nfc_tag_read(uid, gate=None, metadata)
-    C->>C: _stage_pending_metadata → pending_metadata;<br/>arm timeout timer
+    C->>C: _stage_pending_metadata → pending_metadata, arm timeout timer
     opt Spoolman active
         C->>MR: _spoolman_get_spool_by_uid(uid, gate=None)
-        MR-->>C: (async) MMU_GATE_MAP NEXT_SPOOLID=<id>
-        C->>C: set_pending_spool_id(id)<br/>(supersedes pending_metadata)
+        MR-->>C: (async) MMU_GATE_MAP NEXT_SPOOLID=id
+        C->>C: set_pending_spool_id(id) (supersedes pending_metadata)
     end
 
     Note over PG,GM: Phase B — later: MMU_PRELOAD GATE=x seats filament
@@ -141,7 +141,7 @@ sequenceDiagram
     U->>CMD: MMU_NFC_SCAN GATE=x
     CMD->>CMD: guards + select_gate
     CMD->>JS: _jog_scan()
-    JS->>JS: read nfc_read_window;<br/>snapshot+deactivate other readers; activate target
+    JS->>JS: read nfc_read_window, snapshot+deactivate other readers, activate target
     Note over JS,RD: Fast path — tag may already be on the reader
     JS->>NM: clear_gate_reader(gate)
     NM->>RD: clear_uid() (release held target)
@@ -153,7 +153,7 @@ sequenceDiagram
         Note over JS: found → NO filament motion
     else no tag yet — jog to find it
         loop each window direction (longer first)
-            JS->>ES: move_filament(home to mmu_nfc_<gate>)
+            JS->>ES: move_filament(home to mmu_nfc_gate)
             ES->>NM: start_homing_poll
             NM->>RD: clear_uid + tight poll
             RD-->>ES: UID on hit → trigger
