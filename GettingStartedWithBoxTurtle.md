@@ -17,7 +17,9 @@ From your Happy-Hare checkout:
 The very first time you run this, there's no `.mmu_config` yet, so the installer
 drops you straight into `menuconfig` — no separate flag needed.
 
-![First run: nothing configured yet](GettingStartedWithBoxTurtle/01-first-run.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/01-first-run.png" alt="First run: nothing configured yet" width="70%">
+</p>
 
 This is the installer's default state: `MMU Type` is `Custom Design`, the board is
 unknown, and the **CONFIG WARNINGS / ERRORS** panel at the bottom lists exactly
@@ -38,7 +40,9 @@ A quick word on the controls, since you'll use them constantly:
 
 Highlight **MMU Type** and press Enter:
 
-![MMU Type list, with Box Turtle selected](GettingStartedWithBoxTurtle/02-mmu-type-boxturtle.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/02-mmu-type-boxturtle.png" alt="MMU Type list, with Box Turtle selected" width="70%">
+</p>
 
 Move down to **Box Turtle** and press Space to select it. Two things happen
 immediately: the radio button fills in (`(X) Box Turtle`), and two new lines
@@ -47,7 +51,9 @@ that only make sense once Happy Hare knows this is a Box Turtle.
 
 Enter **Turtle Neck** to see the buffer choice:
 
-![Turtle Neck buffer choice, v2 already selected](GettingStartedWithBoxTurtle/03-turtleneck-buffer.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/03-turtleneck-buffer.png" alt="Turtle Neck buffer choice, v2 already selected" width="70%">
+</p>
 
 **Turtle Neck v2** is already the default — it's the buffer most Box Turtles ship
 with, sensing both filament tension and compression. If you have the original v1
@@ -57,7 +63,9 @@ nothing to do and you can back out with Esc.
 Back out twice (Esc, Esc) to return to the top menu, and look at the warnings
 panel again:
 
-![Root menu after choosing Box Turtle - one warning left](GettingStartedWithBoxTurtle/04-root-warnings.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/04-root-warnings.png" alt="Root menu after choosing Box Turtle - one warning left" width="70%">
+</p>
 
 Three of the four warnings are already gone. The one that's left — *"Toolhead type
 is 'other'"* — is exactly what it sounds like: Happy Hare still doesn't know your
@@ -68,7 +76,9 @@ about it here.
 
 Enter **Board type**:
 
-![Board type list, AFC Lite v1.0 already selected](GettingStartedWithBoxTurtle/05-board-type.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/05-board-type.png" alt="Board type list, AFC Lite v1.0 already selected" width="70%">
+</p>
 
 Because you already told it this is a Box Turtle, Happy Hare has pre-selected
 **AFC Lite v1.0 / designed for Box Turtle** — the board most Box Turtles are built
@@ -80,7 +90,9 @@ on the rest of the menu come from whatever you choose here.
 
 Back out to the top and enter **MCU connection**:
 
-![MCU connection, Serial already selected](GettingStartedWithBoxTurtle/06-mcu-connection.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/06-mcu-connection.png" alt="MCU connection, Serial already selected" width="70%">
+</p>
 
 Again, already right for a board like the AFC Lite that plugs in over USB:
 **MCU connection** is `Serial`, and there's a second line to pick *which* serial
@@ -92,7 +104,9 @@ Turtle, Serial is what you want and there's nothing to change.
 
 Back out and enter **MMU Features / Additions**:
 
-![MMU Features panel - LEDs, eSpooler and buffer already enabled](GettingStartedWithBoxTurtle/07-mmu-features.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/07-mmu-features.png" alt="MMU Features panel - LEDs, eSpooler and buffer already enabled" width="70%">
+</p>
 
 This is worth a look even though — for a stock Box Turtle — there's nothing to
 add. **LEDs**, **eSpooler** and the **sync-feedback buffer** are already switched
@@ -107,7 +121,9 @@ move on.
 This is the one setting on this page that's genuinely impossible to get right by
 guessing. Back out to the top, enter **Pins / TMC**, then **Gear pins**:
 
-![Gear pins list - one row per gate](GettingStartedWithBoxTurtle/08-gear-pins.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/08-gear-pins.png" alt="Gear pins list - one row per gate" width="70%">
+</p>
 
 Every gate has its own UART, step, dir, enable and diag pin, all filled in from
 the AFC Lite defaults you picked earlier. The one you're most likely to need to
@@ -118,12 +134,16 @@ runs backwards.
 
 Highlight **Gear dir pin** and press Enter to open its editor:
 
-![Gear dir pin editor, showing the default pin](GettingStartedWithBoxTurtle/09-gear-dir-editor.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/09-gear-dir-editor.png" alt="Gear dir pin editor, showing the default pin" width="70%">
+</p>
 
 If that gear needs reversing, add a `!` in front of the pin name — Klipper's
 standard way of inverting a pin's polarity:
 
-![Gear dir pin editor, with ! typed to invert it](GettingStartedWithBoxTurtle/10-gear-dir-inverted.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/10-gear-dir-inverted.png" alt="Gear dir pin editor, with ! typed to invert it" width="70%">
+</p>
 
 That's it — no rewiring, no `.cfg` files to hand-edit. Press Enter to accept the
 change, or Esc to back out without applying it. And if you ever change a value
@@ -136,7 +156,9 @@ to whatever Happy Hare would have picked on its own.
 Back out twice to the top and enter **Software Options**, then **Select spoolman
 spool manager support**:
 
-![Spoolman support set to Read-only](GettingStartedWithBoxTurtle/11-spoolman-readonly.png)
+<p align="center">
+  <img src="GettingStartedWithBoxTurtle/11-spoolman-readonly.png" alt="Spoolman support set to Read-only" width="70%">
+</p>
 
 This is one small example of the many software-side options living under
 **Software Options** — most of them, like this one, default to off and are
