@@ -286,7 +286,7 @@ This step allows for calibrating slight differences between gates and saves you 
 
 Simply make sure filament is available at the gate you want to calibrate -- you can hold a (500mm) loose piece of filament and run:
 
-> MMU_CALIBRATE_GATES GATE=1
+> MMU_CALIBRATE_GATE GATE=1
 
 You will see an output similar to:
 
@@ -307,7 +307,7 @@ You will see an output similar to:
 ```
 
 > [!NOTE]  
-> (i) You can also quickly run through all gates (even pass the loose filament gate to gate) with `MMU_CALIBRATE_GATES ALL=1`<br>
+> (i) You can also quickly run through all gates (even pass the loose filament gate to gate) with `MMU_CALIBRATE_GATE ALL=1`<br>
 > (ii) If you see "Calibration ignored because it is not considered valid (>20% difference from gate 0)" then it either means the calibration failed because filament was not moving or the encoder was not working correctly. Less likely but possible is because you have not calibrated gate 0 (`MMU_CALIBRATE_GEAR` and `MMU_CALIBRATE_ENCODER`) correctly which serves as the reference gate.
 
 <br>
