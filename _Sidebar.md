@@ -1,4 +1,5 @@
-*** NEW V4 DOC IS [HERE](https://moggieuk.github.io/Happy-Hare-Doc/) ***
+*** This is Deprecated ***
+*** NEW [V4 DOC](https://moggieuk.github.io/Happy-Hare-Doc/) ***
 
 <details open><summary><b>&nbsp;1. Introduction</b></summary>
 
