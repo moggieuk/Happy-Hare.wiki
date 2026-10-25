@@ -1,5 +1,5 @@
-# Happy Hare v4 Documentation is [HERE](https://moggieuk.github.io/Happy-Hare-Doc/)
-The all new version of Happy Hare (in final beta) has a separate improved website. This wiki is for Happy Hare v3 users.
+# This wiki is the old Happy Hare v3 documentation
+# New [v4 Documentation](https://moggieuk.github.io/Happy-Hare-Doc/) (has a separate improved website)
 
 <p>&nbsp;<p>&nbsp;<p>
 
